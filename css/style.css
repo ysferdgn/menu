@@ -1,0 +1,316 @@
+:root {
+      --bg-page: #e9dfd5;
+      --bg-light: #e5dad6;
+      --bg-dark: #513e36;
+      --accent: #c3a783;
+      --accent-dark: #8f6a45;
+      --text-dark: #3b2419;
+      --text-light: #fdf7ee;
+      --muted: #7e6552;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-page);
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-dark);
+      padding: 40px 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .menu-book {
+      width: 1024px;
+      max-width: 100%;
+      background: transparent;
+    }
+
+    /* Her bir PDF sayfası */
+    .page {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Sayfa üstü header */
+    .page-header {
+      width: 100%;
+      height: 100px;
+      position: relative;
+      padding: 20px 40px;
+      box-sizing: border-box;
+      background: var(--bg-light);
+    }
+
+    .page-logo {
+      position: absolute;
+      right: 40px;
+      top: 20px;
+      width: 92px;
+      opacity: 0.9;
+    }
+
+    .page-logo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25)) brightness(0.35) contrast(1.2);
+    }
+
+    /* Sayfa içeriği (sütunlar) */
+    .page-content {
+      display: flex;
+      flex-direction: row;
+    }
+
+    .column {
+      width: 50%;
+      padding: 40px 48px 48px;
+      position: relative;
+    }
+
+    /* 3 sütunlu sayfa düzeni */
+    .page-three-column .page-content {
+      display: flex;
+      flex-direction: row;
+    }
+
+    .page-three-column .column {
+      width: 33.333%;
+    }
+
+    .column-middle {
+      background: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    .column-light {
+      background: var(--bg-light) url("../assets/deer.png") no-repeat left 30px center / 300px auto;
+      background-blend-mode: soft-light;
+      color: var(--text-dark);
+    }
+
+    .column-dark {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    /* Üst şerit başlıklar */
+    .top-label {
+      font-family: "BioRhyme", "Playfair Display", serif;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .column-dark .top-label {
+      color: #d5c3ac;
+    }
+
+    .page-title-tr {
+      margin-top: 6px;
+      font-family: "Playfair Display", "BioRhyme", serif;
+      font-size: 26px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-top: 3px solid var(--accent);
+      padding-top: 10px;
+      display: inline-block;
+    }
+
+    .column-dark .page-title-tr {
+      border-color: var(--accent-dark);
+      color: var(--text-light);
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dotted rgba(0, 0, 0, 0.18);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .column-dark .section-header {
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .section-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .section-title-tr {
+      font-family: "Playfair Display", serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      
+    }
+
+    .section-title-en {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .column-dark .section-title-en {
+      color: #dac9b5;
+    }
+
+    .section-price-note {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .column-dark .section-price-note {
+      color: #ddcdbb;
+    }
+
+    /* Menü item’ları */
+
+    .menu-list {
+      margin-top: 4px;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13px;
+      padding: 4px 0;
+    }
+
+    .menu-item + .menu-item {
+      border-top: 1px dotted rgba(0, 0, 0, 0.06);
+    }
+
+    .column-dark .menu-item + .menu-item {
+      border-top-color: rgba(255, 255, 255, 0.07);
+    }
+
+    .menu-item-main {
+      flex: 1;
+    }
+
+    .menu-item-title-tr {
+      font-weight: 500;
+    }
+
+    .menu-item-title-en {
+      font-size: 11px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .column-dark .menu-item-title-en {
+      color: #cebba6;
+    }
+
+    .menu-item-price {
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .bullet-list {
+      margin-top: 6px;
+      margin-left: 16px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .bullet-list li {
+      margin-bottom: 2px;
+    }
+
+    .bullet-en {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .column-dark .bullet-en {
+      color: #cebba6;
+    }
+
+    /* Küçük logomsi yazı (isteğe bağlı) */
+    .logo-mark {
+      position: absolute;
+      right: 40px;
+      top: 32px;
+      width: 92px;
+      opacity: 0.9;
+    }
+
+    .logo-mark img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+    }
+
+    .column-dark .logo-mark img {
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+    }
+
+    .column-light .logo-mark img {
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35)) brightness(0.6) contrast(1.2);
+    }
+
+    /* Açık renkli sütunlardaki logoları gizle */
+    .column-light .logo-mark {
+      display: none;
+    }
+
+    .column-middle .logo-mark {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .page-content {
+        flex-direction: column;
+      }
+      .page-three-column .page-content {
+        flex-direction: column;
+      }
+      .column {
+        width: 100%;
+        padding: 28px 22px 32px;
+      }
+      .page-three-column .column {
+        width: 100%;
+      }
+      .page-header {
+        height: 80px;
+        padding: 15px 20px;
+      }
+      .page-logo {
+        right: 20px;
+        top: 15px;
+        width: 70px;
+      }
+      .logo-mark {
+        display: none;
+      }
+    }
